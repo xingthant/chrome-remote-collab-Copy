@@ -1,0 +1,147 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chrome Remote Collaboration Receiver</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      background: #10131a;
+      color: #eef2ff;
+    }
+
+    body {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    section {
+      background: #1a2030;
+      border: 1px solid #30394d;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 16px 0;
+    }
+
+    h1, h2 { margin-top: 0; }
+    button, select {
+      padding: 10px 12px;
+      margin: 5px 5px 5px 0;
+      border-radius: 7px;
+      border: 1px solid #46516a;
+      background: #28334a;
+      color: white;
+    }
+
+    button:disabled { opacity: .45; }
+    button:hover:not(:disabled) { background: #394967; }
+    input {
+      padding: 10px;
+      width: 160px;
+      background: #10131a;
+      color: white;
+      border: 1px solid #46516a;
+      border-radius: 7px;
+    }
+
+    .muted { color: #aab5ca; }
+    .status { overflow-wrap: anywhere; }
+    #local-preview {
+      width: 100%;
+      max-height: 420px;
+      background: #080a0f;
+      border-radius: 8px;
+    }
+
+    #activityLog {
+      max-height: 180px;
+      overflow: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font: 12px/1.5 monospace;
+    }
+
+    .warning { color: #ffd580; }
+  </style>
+  <script src="receiver.js" defer></script>
+</head>
+<body>
+  <h1>Collaboration Receiver</h1>
+  <p class="muted">
+    You control session approval, screen sharing, and remote clicking.
+  </p>
+
+  <section>
+    <h2>1. Server connection</h2>
+    <p id="status" class="status">Disconnected</p>
+    <button id="connectButton">Connect</button>
+  </section>
+
+  <section>
+    <h2>2. Session</h2>
+    <p>Session code: <strong id="sessionCode">—</strong></p>
+    <button id="createButton" disabled>Create session</button>
+    <button id="endButton" disabled>End session</button>
+    <p id="requestStatus" class="status">No incoming request.</p>
+    <button id="approveButton" disabled>Approve sender</button>
+    <button id="rejectButton" disabled>Reject sender</button>
+  </section>
+
+  <section>
+    <h2>3. Screen sharing</h2>
+    <p id="sharing-status" class="status">
+      Screen sharing is off.
+    </p>
+    <button id="start-sharing" disabled>Share screen</button>
+    <button id="stop-sharing" disabled>Stop screen sharing</button>
+    <video id="local-preview" autoplay muted playsinline></video>
+    <p class="muted">
+      In Chrome's sharing prompt, choose the tab for
+      https://adm.johcvy.cc or https://admin888.mx536.com. Remote control is
+      limited to the separately selected tab on one of those exact origins;
+      the sharing picker itself may also offer other surfaces. Sharing an
+      entire window or display can include browser UI and make coordinates
+      inaccurate.
+    </p>
+  </section>
+
+  <section>
+    <h2>4. Remote control</h2>
+    <p class="warning">
+      Remote control is limited to the selected tab at
+      https://adm.johcvy.cc or https://admin888.mx536.com.
+    </p>
+    <label for="targetTab">Test page tab</label>
+    <br>
+    <select id="targetTab" style="width:100%;max-width:600px">
+      <option value="">Loading tabs…</option>
+    </select>
+    <p id="remote-control-status" class="status">
+      Remote clicking is disabled.
+    </p>
+    <button id="refreshTabsButton">Refresh tabs</button>
+    <button id="enableRemoteControlButton" disabled>
+      Enable Remote Clicking
+    </button>
+    <button id="stopRemoteControlButton" disabled>
+      Stop Remote Clicking
+    </button>
+    <p class="muted">
+      This dispatches synthetic page events only; Chrome marks them as
+      untrusted. The website may ignore them, and dispatch does not confirm
+      that an application action occurred. It does not control browser UI or
+      other tabs.
+    </p>
+  </section>
+
+  <section>
+    <h2>Activity log</h2>
+    <button id="clearLogButton">Clear log</button>
+    <div id="activityLog"></div>
+  </section>
+</body>
+</html>

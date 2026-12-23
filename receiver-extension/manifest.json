@@ -1,0 +1,22 @@
+
+{
+  "manifest_version": 3,
+  "name": "Chrome Remote Collaboration Receiver",
+  "version": "1.3.1",
+  "description": "Consent-based collaboration with allowlisted-origin remote control.",
+  "permissions": [
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:3000/*",
+    "https://adm.johcvy.cc/*",
+    "https://admin888.mx536.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Collaboration Receiver"
+  }
+}

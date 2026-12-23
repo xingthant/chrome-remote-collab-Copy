@@ -1,0 +1,227 @@
+
+:root {
+  font-family: Arial, sans-serif;
+  color: #e8edf5;
+  background: #10141c;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 32px 16px;
+}
+
+.container {
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #5b6df9;
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+h1, h2, p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 6px;
+  font-size: 24px;
+}
+
+header p, .muted, footer {
+  color: #a6b0c1;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
+.card {
+  padding: 24px;
+  margin-bottom: 20px;
+  border: 1px solid #30394a;
+  border-radius: 16px;
+  background: #191f2b;
+}
+
+.card h2 {
+  font-size: 19px;
+}
+
+.card p {
+  color: #b8c2d3;
+  line-height: 1.6;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #8993a4;
+}
+
+.dot.connected {
+  background: #39cf8a;
+}
+
+.dot.error {
+  background: #ff6577;
+}
+
+label {
+  display: block;
+  margin: 20px 0 8px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #3a465a;
+  border-radius: 9px;
+  background: #10141c;
+  color: white;
+  font-size: 16px;
+  text-transform: uppercase;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 9px;
+  background: #5b6df9;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  border: 1px solid #3a465a;
+  background: transparent;
+}
+
+#message {
+  margin: 14px 0 0;
+  font-size: 14px;
+}
+
+.activity-log {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 12px;
+  border-radius: 8px;
+  background: #10141c;
+  overflow-wrap: anywhere;
+}
+
+.activity-log p {
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+footer {
+  padding: 10px 2px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#screen-viewer {
+  padding: 24px;
+  margin-bottom: 20px;
+  border: 1px solid #30394a;
+  border-radius: 16px;
+  background: #191f2b;
+}
+
+.screen-viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.screen-viewer-header h2 {
+  margin-bottom: 0;
+  font-size: 19px;
+}
+
+.screen-viewer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.screen-viewer-controls button {
+  width: auto;
+  margin-top: 0;
+  padding: 8px 12px;
+}
+
+#screen-viewer.screen-viewer--minimized #remote-screen {
+  display: none;
+}
+
+#screen-viewer.screen-viewer--maximized {
+  position: fixed;
+  inset: 12px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: auto;
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 75%);
+}
+
+#screen-viewer.screen-viewer--maximized #remote-screen {
+  width: 100% !important;
+  max-width: none !important;
+  max-height: calc(100vh - 120px);
+  flex: 1;
+}
+
+@media (max-width: 520px) {
+  .screen-viewer-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

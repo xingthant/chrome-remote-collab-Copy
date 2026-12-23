@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chrome Remote Collaboration</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="logo">CR</div>
+      <div>
+        <h1>Remote Collaboration</h1>
+        <p>Connect through an approved session</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Connection</h2>
+      <p>
+        Connect to the collaboration server and enter the session
+        code provided by the receiver.
+      </p>
+
+      <div class="status-row">
+        <span id="statusDot" class="dot"></span>
+        <span id="connectionStatus">Disconnected</span>
+      </div>
+
+      <button id="connectButton">Connect to server</button>
+
+      <label for="sessionCode">Session code</label>
+      <input
+        id="sessionCode"
+        type="text"
+        placeholder="Enter session code"
+        maxlength="6"
+        autocomplete="off"
+      >
+
+      <button id="joinButton" disabled>Request to join</button>
+      <button id="disconnectButton" class="secondary" disabled>
+        Disconnect
+      </button>
+
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+
+    
+
+    <section class="card">
+      <h2>Session activity</h2>
+      <div id="activityLog" class="activity-log" aria-live="polite">
+        <p class="muted">No activity yet.</p>
+      </div>
+      <button id="clearLogButton" class="secondary">Clear activity</button>
+    </section>
+
+  <!-- Screen sharing  -->
+
+    <section id="screen-viewer">
+      <div class="screen-viewer-header">
+        <h2>Receiver's Shared Screen</h2>
+        <div class="screen-viewer-controls">
+          <button id="screenshotButton" class="secondary" type="button" disabled>
+            Screenshot &amp; Download
+          </button>
+          <button id="minimizeScreenButton" class="secondary" type="button"
+            aria-controls="remote-screen" aria-expanded="true">Minimize</button>
+          <button id="maximizeScreenButton" class="secondary" type="button"
+            aria-controls="remote-screen" aria-expanded="false">Maximize</button>
+        </div>
+      </div>
+
+      <p id="screen-status">Waiting for screen sharing...</p>
+
+      <video
+        id="remote-screen"
+        autoplay
+        playsinline
+        style="width:100%;max-width:960px;background:#111;object-fit:contain;object-position:center"
+      ></video>
+    </section>
+
+
+    <footer>
+      Collaboration requires receiver approval. No connection is
+      automatically authorized by entering a session code.
+    </footer>
+  </main>
+</body>
+</html>
